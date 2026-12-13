@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance · Springfield Public School</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <span class="sidebar__logo">S</span>
+        <span class="sidebar__title">Springfield</span>
+      </div>
+      <nav class="sidebar__nav">
+        <a class="sidebar__link" href="index.html">Dashboard</a>
+        <a class="sidebar__link" href="students.html">Students</a>
+        <a class="sidebar__link" href="teachers.html">Teachers</a>
+        <a class="sidebar__link" href="classes.html">Classes</a>
+        <a class="sidebar__link" href="attendance.html">Attendance</a>
+        <a class="sidebar__link" href="exams.html">Exams</a>
+        <a class="sidebar__link" href="timetable.html">Timetable</a>
+        <a class="sidebar__link" href="fees.html">Fees</a>
+        <a class="sidebar__link" href="announcements.html">Announcements</a>
+        <a class="sidebar__link" href="settings.html">Settings</a>
+        <a class="sidebar__link" href="profile.html">Profile</a>
+      </nav>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="btn btn--ghost btn--icon" id="sidebar-toggle" aria-label="Toggle menu">☰</button>
+        <h1 class="topbar__title">Attendance</h1>
+        <div class="topbar__right">
+          <button class="btn btn--ghost btn--icon" id="theme-toggle" aria-label="Toggle theme">🌓</button>
+          <a class="user-chip" href="profile.html">
+            <span class="avatar" data-user-avatar>?</span>
+            <span class="user-chip__name" data-user-name>Admin</span>
+          </a>
+          <button class="btn btn--ghost btn--sm" id="sign-out">Sign out</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="card">
+          <div class="card__head">
+            <h2>Mark attendance</h2>
+          </div>
+          <div class="toolbar">
+            <label class="field field--inline">
+              <span>Class</span>
+              <select class="input" id="attendance-class"></select>
+            </label>
+            <label class="field field--inline">
+              <span>Date</span>
+              <input class="input" type="date" id="attendance-date">
+            </label>
+            <button class="btn btn--primary" id="save-attendance">Save attendance</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th>Student</th><th>Roll</th><th>Status</th></tr>
+              </thead>
+              <tbody id="attendance-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <div class="modal" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal__box">
+      <h3 id="confirm-title">Are you sure?</h3>
+      <p id="confirm-text" class="muted"></p>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" data-modal-close>Cancel</button>
+        <button class="btn btn--danger" id="confirm-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/attendance.js"></script>
+</body>
+</html>

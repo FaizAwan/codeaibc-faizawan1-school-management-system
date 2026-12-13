@@ -1,2 +1,5 @@
-# codeaibc-faizawan1-school-management-system
-school-management-system by faiz
+# school-management-system
+
+Built by **faiz** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/faizawan1/school-management-system/
